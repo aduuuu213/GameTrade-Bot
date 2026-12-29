@@ -1,7 +1,8 @@
-# robots.txt for GameHub Bot (www.gd-bot.com)
+# robots.txt for GameTrade Bot (www.gd-bot.com)
 
 User-agent: *
-Disallow: /mp4/
+Allow: /
+
+Disallow: /poster.html
 
 Sitemap: https://www.gd-bot.com/sitemap.xml
-

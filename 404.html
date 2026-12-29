@@ -4,20 +4,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, follow">
-    <title>页面未找到 - GameHub Bot</title>
+    <meta name="theme-color" content="#f6f6f2">
+    <title>页面未找到 - GameTrade Bot</title>
     <link rel="canonical" href="https://www.gd-bot.com/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
-    <link href="css/tailwind.css" rel="stylesheet">
-    <link href="css/styles.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+    <style>
+        .not-found-wrap {
+            min-block-size: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 2rem 1.25rem;
+        }
+        .not-found-card {
+            inline-size: min(100%, 30rem);
+            padding: 2.5rem 2rem;
+            border-radius: var(--gt-radius-panel);
+            background: var(--gt-surface);
+            border: 1px solid var(--gt-line);
+            text-align: center;
+            box-shadow: var(--gt-shadow);
+        }
+        .not-found-code {
+            margin: 1.25rem 0 0;
+            color: var(--gt-ink);
+            font-size: clamp(3.5rem, 10vw, 5rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+        .not-found-title {
+            margin: 0.75rem 0 0;
+            color: var(--gt-ink);
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+        .not-found-desc {
+            margin: 0.6rem 0 0;
+            color: var(--gt-muted);
+            font-size: 0.9375rem;
+        }
+        .not-found-actions {
+            margin-block-start: 1.75rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+    </style>
 </head>
-<body class="bg-slate-950 text-white antialiased">
-    <div class="flex min-h-screen flex-col items-center justify-center px-4">
-        <div class="mx-auto max-w-md text-center">
-            <h1 class="font-bold text-6xl text-white md:text-8xl">404</h1>
-            <p class="mt-6 text-xl text-white/80">页面未找到</p>
-            <p class="mt-4 text-base text-white/60">抱歉，您访问的页面不存在。</p>
-            <a href="/" class="mt-8 inline-block px-6 py-3 rounded-2xl font-medium transition-all duration-300 ease-out bg-gradient-to-r from-violet-600 via-fuchsia-600 to-violet-600 bg-[length:200%_auto] bg-left hover:bg-right text-white shadow-lg shadow-violet-500/25 hover:shadow-2xl hover:shadow-fuchsia-500/40 hover:scale-[1.02] active:scale-95">返回首页</a>
-        </div>
-    </div>
+<body>
+    <main class="not-found-wrap">
+        <section class="not-found-card" aria-labelledby="not-found-heading">
+            <a href="/" class="site-logo" style="justify-content: center;" aria-label="返回 GameTrade Bot 首页">
+                <svg width="36" height="36" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+                    <rect width="256" height="256" rx="64" fill="#1C201F"/>
+                    <path d="M183 75A78 78 0 1 0 193 171V132H130" fill="none" stroke="#FFFFFF" stroke-width="29" stroke-linejoin="round"/>
+                    <path d="M144 42H214V112H186V90L142 134L122 114L166 70H144Z" fill="#1C201F" stroke="#1C201F" stroke-width="12" stroke-linejoin="round"/>
+                    <path d="M144 42H214V112H186V90L142 134L122 114L166 70H144Z" fill="#FF692E"/>
+                </svg>
+                <span>GameTrade <span class="site-logo-accent">Bot</span></span>
+            </a>
+            <p class="not-found-code num">404</p>
+            <h1 id="not-found-heading" class="not-found-title">页面未找到</h1>
+            <p class="not-found-desc">您访问的链接已迁移或不存在，请返回官网首页查看 v2.0 升级介绍与价格方案。</p>
+            <div class="not-found-actions">
+                <a href="/" class="btn btn-primary">返回首页</a>
+                <a href="/#pricing" class="btn btn-secondary">查看价格</a>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

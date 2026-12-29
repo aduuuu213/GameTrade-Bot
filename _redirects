@@ -1,7 +1,12 @@
 # Redirect apex domain to www
 https://gd-bot.com/* https://www.gd-bot.com/:splat 301!
 
-# Redirect .html files to clean URLs
+# Redirect legacy .html and clean URLs to canonical single-page anchors
 /index.html / 308
+/mobile.html / 301
+/mobile / 301
 /pricing.html /#pricing 308
+/pricing /#pricing 301
 /pricing-mobile.html /#pricing 308
+/changelog.html /#whats-new 301
+/changelog /#whats-new 301

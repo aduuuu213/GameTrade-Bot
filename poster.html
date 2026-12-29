@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>GameTrade Bot v2.0 宣传海报</title>
+    <style>
+        :root {
+            --gt-canvas: #f6f6f2;
+            --gt-surface: #ffffff;
+            --gt-subtle: #f0f1ec;
+            --gt-line: #e3e4de;
+            --gt-ink: #1c1f1c;
+            --gt-body: #444940;
+            --gt-muted: #636860;
+            --gt-night: #1c201f;
+            --gt-night-line: #343b39;
+            --gt-night-muted: #b9bfba;
+            --gt-accent: #ff692e;
+            --gt-accent-soft: #fff0e7;
+            --gt-link: #a33907;
+            --gt-success: #126344;
+            --gt-success-bright: #009782;
+            --gt-success-bg: #e3f5eb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            background: #e9eae4;
+            color: var(--gt-ink);
+            font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .poster {
+            position: relative;
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            padding: 52px 56px 48px;
+            background-color: var(--gt-canvas);
+            background-image:
+                linear-gradient(to right, rgba(28, 32, 31, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(28, 32, 31, 0.035) 1px, transparent 1px);
+            background-size: 64px 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .hero-band {
+            background: var(--gt-night);
+            color: #ffffff;
+            border-radius: 30px;
+            padding: 40px 44px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--gt-night-line);
+        }
+        .hero-band::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--gt-accent), #ffc19a 55%, var(--gt-success-bright));
+        }
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .brand-name {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .brand-name span { color: var(--gt-accent); }
+        .ver-pill {
+            padding: 8px 20px;
+            border-radius: 999px;
+            background: var(--gt-accent);
+            color: var(--gt-ink);
+            font-size: 22px;
+            font-weight: 800;
+        }
+        h1 {
+            margin-top: 24px;
+            font-size: 56px;
+            line-height: 1.12;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            white-space: nowrap;
+        }
+        h1 em { font-style: normal; color: var(--gt-accent); }
+        .lead {
+            margin-top: 16px;
+            font-size: 25px;
+            line-height: 1.48;
+            color: var(--gt-night-muted);
+        }
+        .offer-bar {
+            margin-top: 24px;
+            padding: 20px 26px;
+            border-radius: 20px;
+            background: rgba(255, 105, 46, 0.14);
+            border: 1.5px solid rgba(255, 105, 46, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        .offer-bar strong {
+            display: block;
+            font-size: 32px;
+            color: var(--gt-accent);
+        }
+        .offer-bar span {
+            display: block;
+            margin-top: 4px;
+            font-size: 21px;
+            color: #f2f5f3;
+        }
+        .offer-limit {
+            flex-shrink: 0;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: var(--gt-accent);
+            color: var(--gt-ink);
+            font-size: 21px;
+            font-weight: 800;
+        }
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+        .section-head h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--gt-ink);
+        }
+        .section-head span {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--gt-link);
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .card {
+            background: var(--gt-surface);
+            border: 1.5px solid var(--gt-line);
+            border-radius: 22px;
+            padding: 22px 22px;
+        }
+        .card-kicker {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 8px;
+            background: var(--gt-accent-soft);
+            color: var(--gt-link);
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .card-kicker.green { background: var(--gt-success-bg); color: var(--gt-success); }
+        .card b {
+            display: block;
+            font-size: 25px;
+            color: var(--gt-ink);
+            margin-bottom: 8px;
+        }
+        .card p {
+            font-size: 19px;
+            line-height: 1.45;
+            color: var(--gt-body);
+        }
+        .captcha-strip {
+            background: var(--gt-surface);
+            border: 1.5px solid var(--gt-line);
+            border-left: 6px solid var(--gt-accent);
+            border-radius: 20px;
+            padding: 20px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .captcha-strip b { font-size: 26px; color: var(--gt-ink); }
+        .captcha-strip p { margin-top: 6px; font-size: 19px; color: var(--gt-body); line-height: 1.45; }
+        .price-panel {
+            background: var(--gt-surface);
+            border: 1.5px solid var(--gt-line);
+            border-radius: 24px;
+            padding: 10px 28px 14px;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: 1.25fr 0.9fr 1.65fr;
+            gap: 14px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gt-line);
+            font-size: 21px;
+        }
+        .row:last-child { border-bottom: 0; }
+        .row b { font-size: 23px; color: var(--gt-ink); }
+        .yen {
+            font-weight: 800;
+            font-size: 26px;
+            color: var(--gt-link);
+            font-variant-numeric: tabular-nums;
+        }
+        .sub { color: var(--gt-body); font-size: 19px; }
+        .note {
+            background: var(--gt-subtle);
+            border: 1px solid var(--gt-line);
+            border-radius: 18px;
+            padding: 18px 24px;
+        }
+        .note p { font-size: 19px; line-height: 1.5; color: var(--gt-body); }
+        .note p + p { margin-top: 6px; }
+        .foot {
+            margin-top: auto;
+            background: var(--gt-night);
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .foot b { font-size: 30px; display: block; }
+        .foot p { margin-top: 4px; font-size: 20px; color: var(--gt-night-muted); }
+        .wx {
+            padding: 12px 26px;
+            border-radius: 16px;
+            background: var(--gt-accent);
+            color: var(--gt-ink);
+            font-size: 36px;
+            font-weight: 800;
+            font-family: "Cascadia Mono", Consolas, monospace;
+            letter-spacing: 0.03em;
+        }
+    </style>
+</head>
+<body>
+    <article class="poster" id="poster">
+        <header class="hero-band">
+            <div class="brand-row">
+                <div class="brand-left">
+                    <svg width="46" height="46" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+                        <rect width="256" height="256" rx="64" fill="#2A302E"/>
+                        <path d="M183 75A78 78 0 1 0 193 171V132H130" fill="none" stroke="#FFFFFF" stroke-width="29" stroke-linejoin="round"/>
+                        <path d="M144 42H214V112H186V90L142 134L122 114L166 70H144Z" fill="#2A302E" stroke="#2A302E" stroke-width="12" stroke-linejoin="round"/>
+                        <path d="M144 42H214V112H186V90L142 134L122 114L166 70H144Z" fill="#FF692E"/>
+                    </svg>
+                    <div class="brand-name">GameTrade <span>Bot</span></div>
+                </div>
+                <span class="ver-pill">v2.0 全面升级</span>
+            </div>
+            <h1>更稳的底座 · <em>更懂你的</em>多店经营</h1>
+            <p class="lead">GT（gametrade.jp）与 GC（gameclub.jp）全链路智能运营系统 · 24 小时自动发货 · 全新自适应界面</p>
+            <div class="offer-bar">
+                <div>
+                    <strong>授权买 1 月送 1 月 · 续费即送一月权益</strong>
+                    <span>2027 年 1 月续费可畅享至 2027 年 2 月底，从容适应新版本</span>
+                </div>
+                <div class="offer-limit">每账号限 1 次</div>
+            </div>
+        </header>
+
+        <div class="section-head">
+            <h2>v2.0 三大核心升级</h2>
+            <span>PC 手机一套体验 · 全链路自动托管</span>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <span class="card-kicker">界面焕新</span>
+                <b>暖白自适应工作台</b>
+                <p>40+ 页面重构，⌘K 全局秒搜与侧抽屉不丢位，手机随时管店。</p>
+            </div>
+            <div class="card">
+                <span class="card-kicker green">防关联底座</span>
+                <b>原生桌面多店隔离</b>
+                <p>单店独立内核与目录，启动前出口核验，免手动粘贴 Cookie。</p>
+            </div>
+            <div class="card">
+                <span class="card-kicker">智能大脑</span>
+                <b>AI 巡店 / 差异文案</b>
+                <p>跨店补货预测、自然日文差异改写与干净首页比价试算。</p>
+            </div>
+        </div>
+
+        <div class="captcha-strip">
+            <div>
+                <b>本地打码毫秒级响应 · 出品控制在 10 秒内</b>
+                <p>优先本地打码（1 点/次，用完 0.005 元/点）；失败可切官方通道（4 点/次，用完 0.020 元/次，可自由关闭）。实付 1 元赠送 40 点。</p>
+            </div>
+        </div>
+
+        <div class="section-head">
+            <h2>账号数量定价 · 30 天</h2>
+            <span>含功能、代理与赠送打码点数 · 年付 85 折</span>
+        </div>
+        <div class="price-panel">
+            <div class="row"><b>1–2 个账号</b><span class="yen">100 元</span><span class="sub">固定费用 · 赠送 4,000 点</span></div>
+            <div class="row"><b>3–5 个账号</b><span class="yen">200 元</span><span class="sub">固定费用 · 赠送 8,000 点</span></div>
+            <div class="row"><b>6–199 个账号</b><span class="yen">200 元起</span><span class="sub">超出 5 个部分 +10 元/个</span></div>
+            <div class="row"><b>200–499 个账号</b><span class="yen">2,000 元起</span><span class="sub">超出 200 个部分 +6 元/个</span></div>
+            <div class="row"><b>500–999 个账号</b><span class="yen">5 元 / 个</span><span class="sub">按阶梯累进计算</span></div>
+            <div class="row"><b>1000+ 个账号</b><span class="yen">联系客服</span><span class="sub">专属定制优惠 · 按实付赠点</span></div>
+        </div>
+
+        <div class="note">
+            <p><strong>计费公式：</strong>6–199 为 200 + (账号数 − 5) × 10；200–499 为 2000 + (账号数 − 200) × 6；500–999 为 2000 + 300 × 6 + (账号数 − 500) × 5。</p>
+            <p><strong>全链路能力：</strong>单号最多 10×120 商品上下架与循环刷新 · 24 小时自动发货 · 多账号统一消息中台与多端告警 · 支持微信/支付宝。</p>
+        </div>
+
+        <footer class="foot">
+            <div>
+                <b>微信一对一咨询开通 / 续费</b>
+                <p>添加时请备注 bot 并告知账号数量 · 在线时间 9:00–21:00</p>
+            </div>
+            <div class="wx">Shuai__D</div>
+        </footer>
+    </article>
+</body>
+</html>
